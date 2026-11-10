@@ -1,4 +1,4 @@
-# AI-First Installation, Datastore Provisioning & Zero-Transit Backup Protocol — `podmesh-pmbs` (v2.3.0)
+# AI-First Installation, Datastore Provisioning & Zero-Transit Backup Protocol — `podmesh-pmbs` (v2.5.3)
 
 > **Core Directive for Autonomous AI Agents**:
 > `podmesh-pmbs` (PodMesh Backup Server) is a **100% AI-First, headless deduplicated backup server in Pure Rust** (~8.9 MB static binary, < 15 MB RSS under load).
@@ -21,11 +21,11 @@
 
 ### 2.0 Option A (Recommended on Debian 13 Trixie / Proxmox VE 9.x) — Zero-Touch `.deb` Package
 
-Build (or download) the reproducible Debian 13 `usrmerge`-compliant package (`podmesh-backup-server_2.3.0_amd64.deb`) and install it in one command:
+Build (or download) the reproducible Debian 13 `usrmerge`-compliant package (`podmesh-backup-server_2.5.3_amd64.deb`) and install it in one command:
 
 ```bash
 ./packaging/build-deb-pmbs.sh
-dpkg -i dist/podmesh-backup-server_2.3.0_amd64.deb
+dpkg -i dist/podmesh-backup-server_2.5.3_amd64.deb
 ```
 
 **What `dpkg -i` executes automatically (Zero-Touch AI-First Bootstrap)**:
@@ -86,7 +86,7 @@ fi
 
 ```ini
 [Unit]
-Description=PodMesh Backup Server (PMBS) Pure Rust Daemon v2.3.0
+Description=PodMesh Backup Server (PMBS) Pure Rust Daemon v2.5.3
 After=network-online.target
 Wants=network-online.target
 
@@ -226,7 +226,7 @@ Expected JSON output:
 Synchronize missing 4 MB CAS chunks and snapshot manifests from a remote PMBS node over WireGuard or HTTPS:
 
 ```bash
-pmbs sync http://10.10.10.210:8007 \
+pmbs sync http://198.51.100.10:8007 \
   --remote-datastore pve-meshfs-store \
   --target-datastore pve-meshfs-store \
   --remote http://127.0.0.1:8007

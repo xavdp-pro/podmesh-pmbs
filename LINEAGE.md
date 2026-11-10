@@ -3,8 +3,8 @@
 ## Origin and Extraction
 
 - **Repository**: `xavdp-pro/podmesh-pmbs`
-- **Current Version**: `v2.4.1`
-- **Release Date**: `2026-10-28`
+- **Current Version**: `v2.5.3`
+- **Release Date**: `2026-11-08`
 - **Extraction Origin (v2.4.1)**: Extracted from [`xavdp-pro/podmesh`](https://github.com/xavdp-pro/podmesh) (`crates/pmbs`) following the **SHAPER PHOENIX** modular separation doctrine.
 - **Companion Laboratory Repository**: `xavdp-pro/podmesh-pmbs-lab` (private qualification evidence, Muse security/hardening audits, and Op 10 invariance records).
 

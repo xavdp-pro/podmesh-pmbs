@@ -42,7 +42,7 @@ def sha256_file(path):
 def main():
     print("=" * 65)
     print(" PODMESH BACKUP SERVER (PMBS) & MESHFS PROXMOX QUALIFICATION")
-    print(" Node: pve-cluster-a (10.10.10.210) on gbs-p4")
+    print(" Node: pve-node-example (198.51.100.10)")
     print(" Storage Substrate: /mnt/pve/shared-meshfs")
     print("=" * 65)
 

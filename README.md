@@ -1,8 +1,8 @@
-# PodMesh Backup Server (`podmesh-pmbs`) — v2.4.1
+# PodMesh Backup Server (`podmesh-pmbs`) — v2.5.3
 
 [**🤖 AI-First Install & Config**](AI_INSTALL_AND_CONFIG.md) · [Intent](INTENT.md) · [Law](LAW.md) · [Lineage](LINEAGE.md) · [Agents](AGENTS.md)
 
-**PodMesh Backup Server (`pmbs`)** is an autonomous, high-performance deduplicated backup server and CLI written in Pure Rust under the **SHAPER PHOENIX** architecture. Transitioning from the experimental v2.4.1 demonstrator to **v2.4.0 universal multi-storage architecture**, it provides cross-platform backup capabilities for Proxmox VE, TrueNAS, Synology, Windows, and Podman, with atomic chunk reception, FastCDC / BLAKE3, 4 MiB Content-Addressable Storage (CAS), atomic Merkle-sealed snapshot manifests, and WireGuard Dual-Hub multi-datastore replication without Single Point of Failure (SPOF) — **100% AI-First and headless without any web UI dependency** (see **[`AI_INSTALL_AND_CONFIG.md`](AI_INSTALL_AND_CONFIG.md)**).
+**PodMesh Backup Server (`pmbs`)** is an autonomous, high-performance deduplicated backup server and CLI written in Pure Rust under the **SHAPER PHOENIX** architecture. Transitioning from the experimental v2.5.3 demonstrator to **v2.5.3 universal multi-storage architecture**, it provides cross-platform backup capabilities for Proxmox VE, TrueNAS, Synology, Windows, and Podman, with atomic chunk reception, FastCDC / BLAKE3, 4 MiB Content-Addressable Storage (CAS), atomic Merkle-sealed snapshot manifests, and WireGuard Dual-Hub multi-datastore replication without Single Point of Failure (SPOF) — **100% AI-First and headless without any web UI dependency** (see **[`AI_INSTALL_AND_CONFIG.md`](AI_INSTALL_AND_CONFIG.md)**).
 
 ---
 
@@ -48,7 +48,7 @@ By default, `pmbs daemon` manages datastores under `/var/lib/pmbs` (configurable
 ```bash
 cargo build --release
 ./target/release/pmbs --version
-# pmbs 2.4.0
+# pmbs 2.5.3
 ```
 
 ---
@@ -128,7 +128,7 @@ All endpoints require header `Authorization: Bearer <PMBS_API_TOKEN>`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/`, `/status`, `/api/v1/status` | Server version (`2.4.0`), active datastores, and engine status |
+| `GET` | `/`, `/status`, `/api/v1/status` | Server version (`2.5.3`), active datastores, and engine status |
 | `GET` | `/api/v1/datastores` | List all initialized datastores |
 | `POST` | `/api/v1/datastores` | Create a new datastore (`{"name": "<datastore>"}`) |
 | `POST` | `/api/v1/datastores/:datastore/chunks` | Upload a raw chunk (`<= 4 MiB`); returns `{"ok": true, "chunkId": "<sha256>"}` |

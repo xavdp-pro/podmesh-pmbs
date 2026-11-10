@@ -1,6 +1,6 @@
 # PodMesh Backup Server (`podmesh-pmbs`) — Intent
 
-Status: Canonical Design Intent, v2.4.1 (2026-10-27).
+Status: Canonical Design Intent, v2.5.3 (2026-10-27).
 Owner: Xavier de Poorter. Prepared under the SHAPER PHOENIX canonical structure.
 
 ## Purpose
