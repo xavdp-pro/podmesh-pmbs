@@ -4,7 +4,7 @@ version = "2.4.1"
 edition = "2021"
 authors = ["Xavier DP <xavier@xavdp.pro>", "PodMesh Team"]
 description = "PodMesh Backup Server (PMBS) — High-Performance Deduplicated Backup Server in Pure Rust"
-license = "Apache-2.0"
+license = "AGPL-3.0-or-later"
 
 [dependencies]
 tokio = { version = "1", features = ["full"] }

@@ -143,7 +143,7 @@ All endpoints require header `Authorization: Bearer <PMBS_API_TOKEN>`:
 
 - **Canonical Governance**: See [`INTENT.md`](INTENT.md), [`LAW.md`](LAW.md), [`LINEAGE.md`](LINEAGE.md), and [`AGENTS.md`](AGENTS.md).
 - **Private Qualification Lab**: `xavdp-pro/podmesh-pmbs-lab`
-- **License**: Apache-2.0 (see [`LICENSE`](LICENSE) and [`DEDICATION.md`](DEDICATION.md)).
+- **License**: GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`) (see [`LICENSE`](LICENSE) and [`DEDICATION.md`](DEDICATION.md)).
 
 ## Work with Xavier de Poorter
 
