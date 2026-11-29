@@ -1,8 +1,8 @@
-# PodMesh Backup Server (`podmesh-pmbs`) — v2.5.3
+# PodMesh Backup Server (`podmesh-pmbs`) — v2.5.6
 
 [**🤖 AI-First Install & Config**](AI_INSTALL_AND_CONFIG.md) · [Intent](INTENT.md) · [Law](LAW.md) · [Lineage](LINEAGE.md) · [Agents](AGENTS.md)
 
-**PodMesh Backup Server (`pmbs`)** is an autonomous, high-performance deduplicated backup server and CLI written in Pure Rust under the **SHAPER PHOENIX** architecture. Transitioning from the experimental v2.5.3 demonstrator to **v2.5.3 universal multi-storage architecture**, it provides cross-platform backup capabilities for Proxmox VE, TrueNAS, Synology, Windows, and Podman, with atomic chunk reception, FastCDC / BLAKE3, 4 MiB Content-Addressable Storage (CAS), atomic Merkle-sealed snapshot manifests, and WireGuard Dual-Hub multi-datastore replication without Single Point of Failure (SPOF) — **100% AI-First and headless without any web UI dependency** (see **[`AI_INSTALL_AND_CONFIG.md`](AI_INSTALL_AND_CONFIG.md)**).
+**PodMesh Backup Server (`pmbs`, port `:8007`)** is a sovereign, high-performance **Proxmox Backup Server (PBS) equivalent** and CLI written in Pure Rust under the **SHAPER PHOENIX** architecture. Like Proxmox Backup Server, it manages deduplicated datastores, cryptographic verification, retention, and off-site sync for Proxmox VE QEMU VMs and LXC containers — while extending native coverage to Podman/PodMesh cells, TrueNAS, Synology, and Windows VSS, sharing the exact same **4 MiB BLAKE3 Content-Addressable Storage (CAS)** pool as MeshFS for **Zero-Transit local backups**, and proving real guest bootability inside isolated `/dev/kvm` sandboxes (`Op 10` `pmbs boot-verify`) — **100% AI-First and headless without any web UI dependency** (see **[`AI_INSTALL_AND_CONFIG.md`](AI_INSTALL_AND_CONFIG.md)**).
 
 ---
 
@@ -32,7 +32,7 @@ By default, `pmbs daemon` manages datastores under `/var/lib/pmbs` (configurable
 └── datastore-default/                             # Default Datastore (0700)
     ├── .chunks/                                   # Sharded 4 MiB BLAKE3 CAS Pool
     │   ├── 00/
-    │   │   └── 00a1b2...f9.chunk                  # Raw chunk bytes named by 64-hex SHA-256
+    │   │   └── 00a1b2...f9.chunk                  # Raw chunk bytes named by 64-hex BLAKE3 digest
     │   ├── ...
     │   └── ff/
     └── snapshots/                                 # Immutable Snapshot Manifests
@@ -43,12 +43,28 @@ By default, `pmbs daemon` manages datastores under `/var/lib/pmbs` (configurable
 
 ---
 
+## Signed Debian 13 (Trixie) APT Installation (`deb.xavdp.pro`)
+
+Install `podmesh-backup-server` (`pmbs`) from our OpenPGP-signed APT repository (`870B 1386 5A81 810E 1910 9668 A7DE 52F6 2814 551B`):
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://deb.xavdp.pro/keys/xavdp-archive-keyring.gpg \
+  | sudo tee /etc/apt/keyrings/xavdp.gpg > /dev/null
+sudo chmod 0644 /etc/apt/keyrings/xavdp.gpg
+printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/xavdp.gpg] https://deb.xavdp.pro/podmesh trixie-stable main' \
+  | sudo tee /etc/apt/sources.list.d/podmesh.list
+sudo apt update && sudo apt install -y podmesh-backup-server
+```
+
+---
+
 ## Building from Source
 
 ```bash
 cargo build --release
 ./target/release/pmbs --version
-# pmbs 2.5.3
+# pmbs 2.5.6
 ```
 
 ---
@@ -128,7 +144,7 @@ All endpoints require header `Authorization: Bearer <PMBS_API_TOKEN>`:
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/`, `/status`, `/api/v1/status` | Server version (`2.5.3`), active datastores, and engine status |
+| `GET` | `/`, `/status`, `/api/v1/status` | Server version (`2.5.6`), active datastores, and engine status |
 | `GET` | `/api/v1/datastores` | List all initialized datastores |
 | `POST` | `/api/v1/datastores` | Create a new datastore (`{"name": "<datastore>"}`) |
 | `POST` | `/api/v1/datastores/:datastore/chunks` | Upload a raw chunk (`<= 4 MiB`); returns `{"ok": true, "chunkId": "<sha256>"}` |
@@ -143,4 +159,16 @@ All endpoints require header `Authorization: Bearer <PMBS_API_TOKEN>`:
 
 - **Canonical Governance**: See [`INTENT.md`](INTENT.md), [`LAW.md`](LAW.md), [`LINEAGE.md`](LINEAGE.md), and [`AGENTS.md`](AGENTS.md).
 - **Private Qualification Lab**: `xavdp-pro/podmesh-pmbs-lab`
-- **License**: Apache-2.0 (see [`LICENSE`](LICENSE) and [`DEDICATION.md`](DEDICATION.md)).
+- **License**: GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`) (see [`LICENSE`](LICENSE) and [`DEDICATION.md`](DEDICATION.md)).
+
+## Work with Xavier de Poorter
+
+I design and build infrastructure, custom applications and SaaS products. If you’re starting a project or need help with an existing system, email me directly at [xavier@xavdp.pro](mailto:xavier@xavdp.pro). A few lines about what you want to build or improve are enough. [Explore my work](https://xavdp.pro/).
+
+---
+
+## Support
+
+If you find this project useful and would like to support its development, you can buy me a coffee:
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/xavdp)

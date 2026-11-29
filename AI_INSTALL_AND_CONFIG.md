@@ -11,17 +11,29 @@
 
 1. **Mandatory Authentication (`PMBS_API_TOKEN`)**: The daemon refuses to start (fail-closed) if `PMBS_API_TOKEN` is unset or shorter than 32 characters.
 2. **Symlink & Path Hardening (`O_NOFOLLOW`)**: `pmbs backup` and `pmbs restore` reject symlinks in any ancestor or entry path and enforce `0700` directory / `0600` file permissions.
-3. **Create-Only Snapshot Immutability**: Snapshots are published atomically via `create_new` + `sync_all()` + `rename` after all 4 MB SHA-256 CAS chunks are verified on disk. Existing snapshot IDs cannot be overwritten.
-4. **Staging-First Restore**: `pmbs restore` requires a non-existent destination directory, verifies every chunk's SHA-256 before writing, and leaves no partial output on error.
+3. **Create-Only Snapshot Immutability**: Snapshots are published atomically via `create_new` + `sync_all()` + `rename` after all 4 MiB BLAKE3 CAS chunks are verified on disk. Existing snapshot IDs cannot be overwritten.
+4. **Staging-First Restore**: `pmbs restore` requires a non-existent destination directory, verifies every chunk's BLAKE3 digest before writing, and leaves no partial output on error.
 5. **Rule 38 Bounded Retry ($k \le 2$)**: If a backup, verify, or restore operation returns `"ok": false`, the AI agent may attempt at most $k \le 2$ deterministic fixes before halting fail-closed.
 
 ---
 
 ## 2. Step-by-Step AI Installation
 
-### 2.0 Option A (Recommended on Debian 13 Trixie / Proxmox VE 9.x) — Zero-Touch `.deb` Package
+### 2.0 Option A (Recommended on Debian 13 Trixie / Proxmox VE 9.x) — Signed APT Repository (`deb.xavdp.pro`)
 
-Build (or download) the reproducible Debian 13 `usrmerge`-compliant package (`podmesh-backup-server_2.5.3_amd64.deb`) and install it in one command:
+Install directly from our OpenPGP-signed APT repository (`870B 1386 5A81 810E 1910 9668 A7DE 52F6 2814 551B`):
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://deb.xavdp.pro/keys/xavdp-archive-keyring.gpg \
+  | sudo tee /etc/apt/keyrings/xavdp.gpg > /dev/null
+sudo chmod 0644 /etc/apt/keyrings/xavdp.gpg
+printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/xavdp.gpg] https://deb.xavdp.pro/podmesh trixie-stable main' \
+  | sudo tee /etc/apt/sources.list.d/podmesh.list
+sudo apt update && sudo apt install -y podmesh-backup-server
+```
+
+Or build the reproducible Debian 13 `usrmerge`-compliant package (`podmesh-backup-server_2.5.3_amd64.deb`) locally and install it:
 
 ```bash
 ./packaging/build-deb-pmbs.sh

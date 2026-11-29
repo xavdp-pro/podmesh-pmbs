@@ -20,8 +20,8 @@
    - Qualified with MeshFS CAS invariance and Op 10 verification suites.
 3. **SHAPER PHOENIX Modular Separation (`v2.4.1`, 2026-10-27)**
    - Promoted from an internal workspace crate of `podmesh` into the standalone canonical repository `xavdp-pro/podmesh-pmbs` at version `2.3.0`, paired with its dedicated private qualification laboratory `xavdp-pro/podmesh-pmbs-lab`.
-4. **Universal Multi-Platform Backup Suite (`v2.4.1`, 2026-10-28)**
-   - **Sortie du démonstrateur expérimental v2.4.1** : accession au statut de serveur de sauvegarde universel de production.
-   - **Entrée dans l'ère multi-plateformes universelle** : support et intégration des sauvegardes de Proxmox VE (VZDump / fleecing), TrueNAS, Synology, hôtes Windows (VSS) et conteneurs Podman.
-   - **Réception atomique des chunks et FastCDC / BLAKE3** : ingestion ultra-rapide des flux de sauvegarde avec découpage adaptatif par contenu FastCDC et hachage BLAKE3 combiné au standard BLAKE3 CAS 4MB.
-   - **Architecture WireGuard Dual-Hub sans SPOF** : synchronisation inter-datastores chiffrée sur topologie maillée à double concentrateur sans point unique de défaillance.
+4. **Universal Multi-Platform Backup Suite (`v2.4.1`, 2026-10-28 — `v2.5.3`, 2026-11-08)**
+   - **Production Graduation**: Transitioned from the experimental demonstrator into a production universal backup server.
+   - **Multi-Platform Coverage**: Unified backup workflows across Proxmox VE (VZDump / fleecing), TrueNAS, Synology, Windows hosts (VSS), and Podman containers.
+   - **Atomic Chunk Staging & FastCDC / BLAKE3**: Wire-speed backup ingestion with adaptive FastCDC chunking and 256-bit BLAKE3 verification over the shared 4 MiB CAS pool.
+   - **Dual-Hub WireGuard Topology Without SPOF**: Encrypted cross-datastore synchronization without a single point of failure.
